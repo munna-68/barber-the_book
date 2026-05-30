@@ -1,8 +1,8 @@
-import { Navigate, Route, Routes } from 'react-router-dom';
-import HomePage from './pages/HomePage';
-import ServicesPage from './pages/ServicesPage';
-import CrewPage from './pages/CrewPage';
-import BookACutPage from './pages/BookACutPage';
+import { Navigate, Route, Routes } from "react-router-dom";
+import HomePage from "./pages/HomePage";
+import ServicesPage from "./pages/ServicesPage";
+import CrewPage from "./pages/CrewPage";
+import BookACutPage from "./pages/BookACutPage";
 
 export default function App() {
   return (

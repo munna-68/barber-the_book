@@ -1,11 +1,11 @@
-import { NavLink, Link } from 'react-router-dom';
-import Button from './Button';
+import { NavLink, Link } from "react-router-dom";
+import Button from "./Button";
 
 const links = [
-  { label: 'Home', to: '/' },
-  { label: 'Services', to: '/services' },
-  { label: 'The Crew', to: '/the-crew' },
-  { label: 'Booking', to: '/book-a-cut' },
+  { label: "Home", to: "/" },
+  { label: "Services", to: "/services" },
+  { label: "The Crew", to: "/the-crew" },
+  { label: "Booking", to: "/book-a-cut" },
 ];
 
 function BrandMark() {
@@ -24,7 +24,9 @@ export default function Navbar() {
       <div className="mx-auto flex max-w-[1400px] items-center justify-between gap-4 px-4 py-3 md:px-16">
         <Link to="/" className="flex items-center gap-3">
           <BrandMark />
-          <span className="font-display text-[1rem] font-bold uppercase tracking-[0.04em] text-on-surface md:text-[1.05rem]">The Shop</span>
+          <span className="font-display text-[1rem] font-bold uppercase tracking-[0.04em] text-on-surface md:text-[1.05rem]">
+            The Shop
+          </span>
         </Link>
 
         <nav className="hidden items-center gap-8 md:flex">
@@ -33,7 +35,7 @@ export default function Navbar() {
               key={link.label}
               to={link.to}
               className={({ isActive }) =>
-                `font-mono text-[12px] uppercase tracking-[0.18em] ${isActive ? 'border-b-2 border-on-surface pb-1 text-on-surface' : 'text-on-surface-variant'}`
+                `font-mono text-[12px] uppercase tracking-[0.18em] ${isActive ? "border-b-2 border-on-surface pb-1 text-on-surface" : "text-on-surface-variant"}`
               }
             >
               {link.label}
