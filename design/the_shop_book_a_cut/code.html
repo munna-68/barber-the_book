@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Chivo:wght@400;700;800;900&amp;family=Space+Mono:wght@400;700&amp;family=Public+Sans:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-container": "#171c24",
+                        "surface-variant": "#e4e2dd",
+                        "surface-container-low": "#f5f3ee",
+                        "on-primary": "#ffffff",
+                        "surface-tint": "#5f5e5e",
+                        "on-surface-variant": "#444748",
+                        "error": "#ba1a1a",
+                        "on-tertiary-container": "#80848e",
+                        "secondary-container": "#f8dac8",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-fixed": "#28180d",
+                        "tertiary-fixed": "#dfe2ee",
+                        "surface-container": "#f0eee9",
+                        "on-tertiary": "#ffffff",
+                        "on-surface": "#1b1c19",
+                        "on-secondary-fixed-variant": "#574335",
+                        "on-error": "#ffffff",
+                        "inverse-primary": "#c8c6c5",
+                        "on-tertiary-fixed": "#171c24",
+                        "inverse-on-surface": "#f2f1ec",
+                        "surface": "#fbf9f4",
+                        "inverse-surface": "#30312e",
+                        "background": "#fbf9f4",
+                        "secondary": "#705a4c",
+                        "on-primary-fixed": "#1c1b1b",
+                        "primary": "#000000",
+                        "on-primary-container": "#858383",
+                        "outline": "#747878",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed-dim": "#dec1af",
+                        "tertiary-fixed-dim": "#c2c6d2",
+                        "tertiary": "#000000",
+                        "primary-container": "#1c1b1b",
+                        "primary-fixed-dim": "#c8c6c5",
+                        "surface-bright": "#fbf9f4",
+                        "surface-dim": "#dbdad5",
+                        "on-error-container": "#93000a",
+                        "surface-container-high": "#eae8e3",
+                        "secondary-fixed": "#fbddca",
+                        "outline-variant": "#c4c7c7",
+                        "on-secondary-container": "#755e50",
+                        "on-tertiary-fixed-variant": "#424750",
+                        "surface-container-highest": "#e4e2dd",
+                        "primary-fixed": "#e5e2e1",
+                        "error-container": "#ffdad6",
+                        "on-background": "#1b1c19",
+                        "on-primary-fixed-variant": "#474746"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-sm": "8px",
+                        "stack-lg": "48px",
+                        "margin-desktop": "64px",
+                        "unit": "8px",
+                        "gutter": "24px",
+                        "stack-md": "24px",
+                        "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Chivo"],
+                        "label-mono": ["Space Mono"],
+                        "display-lg": ["Chivo"],
+                        "body-md": ["Public Sans"],
+                        "label-small": ["Space Mono"],
+                        "headline-lg": ["Chivo"],
+                        "body-lg": ["Public Sans"],
+                        "headline-md": ["Chivo"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "label-mono": ["14px", {"lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "display-lg": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "800"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "label-small": ["12px", {"lineHeight": "1.0", "fontWeight": "400"}],
+                        "headline-lg": ["40px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .noise-bg {
+            background-image: url("https://www.transparenttextures.com/patterns/p6.png");
+        }
+        .drop-block-offset {
+            box-shadow: 8px 8px 0px 0px #000000;
+        }
+        .drop-block-offset-small {
+            box-shadow: 4px 4px 0px 0px #000000;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #000000;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface noise-bg min-h-screen flex flex-col font-body-md text-body-md overflow-x-hidden">
+<!-- TopNavBar -->
+<nav class="bg-surface border-b-2 border-primary fixed top-0 left-0 right-0 z-50 flex justify-between items-center w-full px-4 md:px-margin-desktop py-4 max-w-full mx-auto">
+<div class="font-headline-lg text-headline-lg font-black uppercase tracking-tighter text-primary">THE SHOP</div>
+<div class="hidden md:flex gap-8 items-center">
+<a class="text-on-surface-variant font-label-mono text-label-mono uppercase hover:bg-primary hover:text-on-primary transition-colors duration-200 px-2 py-1" href="#">Home</a>
+<a class="text-on-surface-variant font-label-mono text-label-mono uppercase hover:bg-primary hover:text-on-primary transition-colors duration-200 px-2 py-1" href="#">Services</a>
+<a class="text-on-surface-variant font-label-mono text-label-mono uppercase hover:bg-primary hover:text-on-primary transition-colors duration-200 px-2 py-1" href="#">The Crew</a>
+<button class="bg-primary text-on-primary px-6 py-2 font-label-mono text-label-mono uppercase border-2 border-primary hover:bg-surface hover:text-primary transition-all duration-200 drop-block-offset-small active:translate-y-0.5 active:shadow-none">BOOK NOW</button>
+</div>
+<button class="md:hidden text-primary">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</nav>
+<!-- Main Content Canvas -->
+<main class="mt-24 mb-12 flex-grow px-4 md:px-margin-desktop flex flex-col items-center">
+<!-- Booking Journey Header -->
+<header class="w-full max-w-7xl mb-stack-lg border-b-2 border-primary pb-stack-md flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div class="flex flex-col gap-2">
+<span class="font-label-mono text-label-small uppercase tracking-widest text-on-surface-variant">Appointment Booking</span>
+<h1 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg uppercase italic font-black">SECURE YOUR CHAIR</h1>
+</div>
+<div class="flex gap-4 items-center">
+<div class="flex flex-col items-center">
+<div class="w-10 h-10 border-2 border-primary flex items-center justify-center font-label-mono text-label-mono bg-primary text-on-primary">01</div>
+<span class="font-label-small text-[10px] uppercase mt-1">Service</span>
+</div>
+<div class="w-8 h-0.5 bg-primary opacity-20 mb-5"></div>
+<div class="flex flex-col items-center">
+<div class="w-10 h-10 border-2 border-primary flex items-center justify-center font-label-mono text-label-mono">02</div>
+<span class="font-label-small text-[10px] uppercase mt-1">Barber</span>
+</div>
+<div class="w-8 h-0.5 bg-primary opacity-20 mb-5"></div>
+<div class="flex flex-col items-center">
+<div class="w-10 h-10 border-2 border-primary flex items-center justify-center font-label-mono text-label-mono">03</div>
+<span class="font-label-small text-[10px] uppercase mt-1">Time</span>
+</div>
+</div>
+</header>
+<div class="w-full max-w-7xl grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
+<!-- Left Column: Step Content -->
+<div class="lg:col-span-8 space-y-stack-lg">
+<!-- STEP 01: SELECT SERVICE -->
+<section class="border-2 border-primary bg-surface p-6 md:p-8 drop-block-offset" id="step-01">
+<div class="flex justify-between items-center mb-6">
+<h2 class="font-headline-md text-headline-md uppercase">01. Select Service</h2>
+<span class="material-symbols-outlined text-primary">check_circle</span>
+</div>
+<div class="space-y-4">
+<!-- Service Item -->
+<div class="group cursor-pointer border-b border-primary border-dashed pb-4 hover:bg-surface-container-high transition-colors px-2 -mx-2 flex justify-between items-end">
+<div class="flex-grow">
+<div class="flex justify-between items-baseline">
+<h3 class="font-headline-md text-body-lg uppercase">The Classic Cut</h3>
+<div class="flex-grow mx-4 border-b border-dotted border-primary opacity-40 mb-1"></div>
+<span class="font-label-mono text-label-mono">$45.00</span>
+</div>
+<p class="text-on-surface-variant text-sm mt-1 max-w-md">Precision haircut, straight razor neck shave, and hot towel finish. The bedrock of our craft.</p>
+</div>
+<div class="ml-4">
+<div class="w-6 h-6 border-2 border-primary flex items-center justify-center">
+<div class="w-3 h-3 bg-primary"></div>
+</div>
+</div>
+</div>
+<div class="group cursor-pointer border-b border-primary border-dashed pb-4 hover:bg-surface-container-high transition-colors px-2 -mx-2 flex justify-between items-end">
+<div class="flex-grow">
+<div class="flex justify-between items-baseline">
+<h3 class="font-headline-md text-body-lg uppercase">Razor Beard Trim</h3>
+<div class="flex-grow mx-4 border-b border-dotted border-primary opacity-40 mb-1"></div>
+<span class="font-label-mono text-label-mono">$35.00</span>
+</div>
+<p class="text-on-surface-variant text-sm mt-1 max-w-md">Sculpting, line-up with a straight razor, and premium oil application.</p>
+</div>
+<div class="ml-4">
+<div class="w-6 h-6 border-2 border-primary"></div>
+</div>
+</div>
+<div class="group cursor-pointer border-b border-primary border-dashed pb-4 hover:bg-surface-container-high transition-colors px-2 -mx-2 flex justify-between items-end">
+<div class="flex-grow">
+<div class="flex justify-between items-baseline">
+<h3 class="font-headline-md text-body-lg uppercase">The Full Works</h3>
+<div class="flex-grow mx-4 border-b border-dotted border-primary opacity-40 mb-1"></div>
+<span class="font-label-mono text-label-mono">$75.00</span>
+</div>
+<p class="text-on-surface-variant text-sm mt-1 max-w-md">The Classic Cut plus the Razor Beard Trim. Our ultimate grooming experience.</p>
+</div>
+<div class="ml-4">
+<div class="w-6 h-6 border-2 border-primary"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- STEP 02: SELECT BARBER -->
+<section class="border-2 border-primary bg-surface p-6 md:p-8 drop-block-offset" id="step-02">
+<h2 class="font-headline-md text-headline-md uppercase mb-6">02. Select Barber</h2>
+<div class="grid grid-cols-2 sm:grid-cols-3 gap-6">
+<!-- Barber Card -->
+<div class="group cursor-pointer">
+<div class="relative aspect-[3/4] border-2 border-primary overflow-hidden mb-3">
+<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="A portrait of a male barber with a rugged look, featuring a well-groomed beard and tattoos on his arms. He is wearing a dark leather apron and standing in a high-contrast, industrially styled barbershop. The lighting is dramatic and moody, emphasizing textures of leather and steel. The image is desaturated with warm, golden highlights." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAvZxAnvzx5Yfl8qKFqCLGPUoS0rzwW6bcy9N6dXlK_opvFc0Gp0QdTxhZaVdj_in8_Aq-prKgMq4hCs4WA3KwIpR0jJijNCLRf4wX0gUaEgjKlaHUt5W5d8gJ7mimDPp9x-j9Ba4_bUz4EDBqTKulXpLI5OreSEqIEthvRFztf3dZhm_Z83xuqoKRd8Atw1LC9OkbOmFNWkzjC1qKhOf2oIF0YgZ5PUJPeMk4G7D3bU2lLAFwEDVT8zL1T_s9iA34bKCWi8NuNAZyg"/>
+<div class="absolute inset-0 bg-primary opacity-0 group-hover:opacity-10 transition-opacity"></div>
+<div class="absolute bottom-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-on-primary bg-primary p-1">check</span>
+</div>
+</div>
+<h4 class="font-headline-md text-body-md uppercase text-center">ELIAS "RAZOR" VANCE</h4>
+<p class="font-label-small text-[10px] text-center uppercase tracking-widest text-on-surface-variant">Master Barber</p>
+</div>
+<!-- Barber Card -->
+<div class="group cursor-pointer border-2 border-primary bg-primary text-on-primary p-1">
+<div class="relative aspect-[3/4] overflow-hidden mb-3 border border-on-primary">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A close-up portrait of a professional barber with a clean, modern haircut and a focused expression. He is wearing a minimalist black uniform. The setting is a bright, high-contrast barbershop with vintage industrial elements. The lighting is sharp and clear, capturing the texture of the hair and skin. Black and white aesthetic with a slight film grain." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCiublYHT097Jqll2TBXrOV44hcXzoSijpAeqlOguyEJN-r9uoIyMjq6ouVBuZV47x0Vriz3YVOUZ5AOWnVJU4iVk3NDOwwUxjbjiSlOC7TlJftdy5WNBUubb1xcWg0vSUJxci613TJhY_JerpCseccuitatjOGMyPoHJGDAu1avTzsDBfcnvfa69zbaRUJIxySGN01IPinrocnSVFatIAxjBiA8DL8xX8ZK9akZDna8gRQunzO9xnfmlAZBw91-k697LlXiWGIuPXW"/>
+</div>
+<h4 class="font-headline-md text-body-md uppercase text-center">MARCUS REED</h4>
+<p class="font-label-small text-[10px] text-center uppercase tracking-widest text-on-primary opacity-70">Senior Stylist</p>
+</div>
+<!-- Barber Card -->
+<div class="group cursor-pointer">
+<div class="relative aspect-[3/4] border-2 border-primary overflow-hidden mb-3">
+<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="Portrait of a young, stylish barber with short hair and a charismatic smile. He stands in front of a weathered brick wall within an authentic, grit-filled barbershop environment. High-contrast lighting creates strong shadows and bright highlights. The visual style is raw and honest, utilizing heavy whitespace and a charcoal color palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDqy4FN05CJ3--t1AqNzIkqeBayA4-uLhGVmwqRO27iO3mndS7cf4u7fr0ERGWoKSf87lfJVdxDfQBKGcsI89gqsZ1Yuqg49rnNuzz_lfno5j_5KltHsnzQIgMB0FX04rfrCLeiIkyqEeC-DRwyztbBHn3Yu1T_W_KZ5Dn-3yriCZ-KdvbjfQ4S-80_vqHf4hodRC0FEw35nAF24f1VXtLYEpm0W6qPM3TdIQRR7f_-CLWcM4bec4ijDFiitrjesHWaJGMLpNIJjxhi"/>
+<div class="absolute inset-0 bg-primary opacity-0 group-hover:opacity-10 transition-opacity"></div>
+</div>
+<h4 class="font-headline-md text-body-md uppercase text-center">JULIAN KANE</h4>
+<p class="font-label-small text-[10px] text-center uppercase tracking-widest text-on-surface-variant">The Craftsman</p>
+</div>
+</div>
+</section>
+<!-- STEP 03: SELECT TIME -->
+<section class="border-2 border-primary bg-surface p-6 md:p-8 drop-block-offset" id="step-03">
+<h2 class="font-headline-md text-headline-md uppercase mb-6">03. Select Time</h2>
+<div class="flex flex-col md:flex-row gap-gutter">
+<!-- Date Picker -->
+<div class="flex-grow">
+<div class="flex justify-between items-center mb-4">
+<button class="p-1 hover:bg-primary hover:text-on-primary border border-primary transition-colors">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<span class="font-label-mono text-label-mono uppercase">October 2024</span>
+<button class="p-1 hover:bg-primary hover:text-on-primary border border-primary transition-colors">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+<div class="grid grid-cols-7 gap-1 text-center font-label-mono text-[10px] mb-2">
+<div class="opacity-50">S</div>
+<div class="opacity-50">M</div>
+<div class="opacity-50">T</div>
+<div class="opacity-50">W</div>
+<div class="opacity-50">T</div>
+<div class="opacity-50">F</div>
+<div class="opacity-50">S</div>
+</div>
+<div class="grid grid-cols-7 gap-1 text-center">
+<!-- Calendar filler days -->
+<div class="p-2 opacity-20">29</div>
+<div class="p-2 opacity-20">30</div>
+<div class="p-2 font-label-mono text-label-mono cursor-pointer hover:bg-primary-container hover:text-on-primary">1</div>
+<div class="p-2 font-label-mono text-label-mono cursor-pointer hover:bg-primary-container hover:text-on-primary">2</div>
+<div class="p-2 font-label-mono text-label-mono cursor-pointer hover:bg-primary-container hover:text-on-primary">3</div>
+<div class="p-2 font-label-mono text-label-mono cursor-pointer hover:bg-primary-container hover:text-on-primary">4</div>
+<div class="p-2 font-label-mono text-label-mono cursor-pointer hover:bg-primary-container hover:text-on-primary">5</div>
+<div class="p-2 font-label-mono text-label-mono cursor-pointer hover:bg-primary-container hover:text-on-primary">6</div>
+<div class="p-2 font-label-mono text-label-mono cursor-pointer hover:bg-primary-container hover:text-on-primary">7</div>
+<div class="p-2 font-label-mono text-label-mono cursor-pointer hover:bg-primary-container hover:text-on-primary">8</div>
+<div class="p-2 font-label-mono text-label-mono bg-primary text-on-primary">9</div>
+<div class="p-2 font-label-mono text-label-mono cursor-pointer hover:bg-primary-container hover:text-on-primary">10</div>
+<div class="p-2 font-label-mono text-label-mono cursor-pointer hover:bg-primary-container hover:text-on-primary">11</div>
+<div class="p-2 font-label-mono text-label-mono cursor-pointer hover:bg-primary-container hover:text-on-primary">12</div>
+<!-- ... truncated for brevity -->
+</div>
+</div>
+<!-- Time Slots -->
+<div class="w-full md:w-64 border-l-0 md:border-l-2 border-primary md:pl-gutter pt-gutter md:pt-0">
+<span class="font-label-mono text-label-small uppercase block mb-4 text-on-surface-variant">Available Times</span>
+<div class="grid grid-cols-2 gap-2 h-64 overflow-y-auto pr-2 custom-scrollbar">
+<button class="border border-primary py-2 font-label-mono text-label-small hover:bg-primary hover:text-on-primary transition-colors">09:00 AM</button>
+<button class="border border-primary py-2 font-label-mono text-label-small hover:bg-primary hover:text-on-primary transition-colors">09:30 AM</button>
+<button class="border border-primary py-2 font-label-mono text-label-small bg-primary text-on-primary">10:00 AM</button>
+<button class="border border-primary py-2 font-label-mono text-label-small hover:bg-primary hover:text-on-primary transition-colors">10:30 AM</button>
+<button class="border border-primary py-2 font-label-mono text-label-small opacity-30 cursor-not-allowed">11:00 AM</button>
+<button class="border border-primary py-2 font-label-mono text-label-small hover:bg-primary hover:text-on-primary transition-colors">11:30 AM</button>
+<button class="border border-primary py-2 font-label-mono text-label-small hover:bg-primary hover:text-on-primary transition-colors">01:00 PM</button>
+<button class="border border-primary py-2 font-label-mono text-label-small hover:bg-primary hover:text-on-primary transition-colors">01:30 PM</button>
+<button class="border border-primary py-2 font-label-mono text-label-small hover:bg-primary hover:text-on-primary transition-colors">02:00 PM</button>
+<button class="border border-primary py-2 font-label-mono text-label-small hover:bg-primary hover:text-on-primary transition-colors">02:30 PM</button>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Column: Booking Summary Sidebar -->
+<aside class="lg:col-span-4 sticky top-24">
+<div class="border-2 border-primary bg-primary text-on-primary p-6 md:p-8 drop-block-offset">
+<h2 class="font-headline-md text-headline-md uppercase border-b border-on-primary border-dashed pb-4 mb-6">Your Chair</h2>
+<div class="space-y-6">
+<!-- Summary Item: Service -->
+<div class="flex justify-between items-start">
+<div>
+<span class="font-label-small text-[10px] uppercase block opacity-70">Service</span>
+<span class="font-headline-md text-body-lg uppercase block">The Classic Cut</span>
+</div>
+<span class="font-label-mono text-label-small">$45.00</span>
+</div>
+<!-- Summary Item: Barber -->
+<div class="flex justify-between items-start">
+<div>
+<span class="font-label-small text-[10px] uppercase block opacity-70">Barber</span>
+<span class="font-headline-md text-body-lg uppercase block">Marcus Reed</span>
+</div>
+<div class="w-8 h-8 border border-on-primary p-0.5">
+<img class="w-full h-full object-cover" data-alt="A small profile thumbnail of Marcus Reed, a barber with a sharp fade haircut and professional demeanor, set against a high-contrast industrial background. The portrait follows the 3:4 aspect ratio with high contrast and raw aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA5zkmlXARIcyxbnHFztKtaWScB37Q0jUp0adVos2Wx_3bqzN6pmymYmergZ-lcsNwW6o_lhypCBTQhzQrJI9Cx5C9iXTEAseZky1WEKTR-9Zr2jINtzGW0R49i7HNVDjm9R20gAD5q1YJQie_ze2zYQRSl3dRHUxCcFvDMLsLXs23vU7oFPCQm8ppH6f6QHrRuUcl4wJiL-azBczsgNRuwonpUrFhZO_yCsSn1pFk7OXcfJFZlklbnx3Ccj0gLF4quuAKFE6FVWETv"/>
+</div>
+</div>
+<!-- Summary Item: Time -->
+<div class="flex justify-between items-start">
+<div>
+<span class="font-label-small text-[10px] uppercase block opacity-70">Appointment</span>
+<span class="font-headline-md text-body-lg uppercase block">WED, OCT 09</span>
+<span class="font-label-mono text-label-small">10:00 AM</span>
+</div>
+<span class="material-symbols-outlined text-on-primary">calendar_today</span>
+</div>
+<div class="pt-6 border-t border-on-primary border-dashed flex justify-between items-baseline">
+<span class="font-headline-md text-headline-md uppercase">Total</span>
+<span class="font-display-lg text-headline-lg">$45.00</span>
+</div>
+<button class="w-full bg-on-primary text-primary py-4 font-headline-md text-body-md uppercase font-black hover:bg-surface-container transition-colors drop-block-offset-small active:translate-y-1 active:shadow-none mt-4">
+                            CONFIRM BOOKING
+                        </button>
+<p class="font-label-small text-[10px] text-center opacity-70 uppercase tracking-tighter">
+                            By confirming, you agree to our 24h cancellation policy.
+                        </p>
+</div>
+</div>
+<!-- Secondary Info Card -->
+<div class="mt-8 border-2 border-primary p-6 bg-surface-container-low hidden lg:block">
+<h3 class="font-label-mono text-label-mono uppercase mb-2">Location</h3>
+<p class="text-sm uppercase font-bold italic">224 Industrial Ave, Downtown</p>
+<div class="mt-4 flex gap-2">
+<span class="material-symbols-outlined text-primary" data-weight="fill">phone</span>
+<span class="font-label-mono text-label-small">555-0192-TOOL</span>
+</div>
+</div>
+</aside>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-primary dark:bg-primary-container text-on-primary dark:text-on-primary-container w-full border-t-2 border-primary grid grid-cols-1 md:grid-cols-3 gap-gutter px-4 md:px-margin-desktop py-stack-lg mt-auto">
+<div class="flex flex-col gap-4">
+<div class="font-headline-md text-headline-md text-on-primary uppercase font-black italic">THE SHOP</div>
+<p class="font-body-md text-body-md opacity-80 max-w-xs uppercase text-xs">A neighborhood institution built on precision, community, and the heritage of the barbering craft.</p>
+</div>
+<div class="flex flex-col gap-2">
+<h4 class="font-label-mono text-label-mono uppercase mb-2 tracking-widest underline decoration-2 underline-offset-4">QUICK LINKS</h4>
+<div class="grid grid-cols-2 gap-2">
+<a class="text-on-primary-container font-label-mono text-label-small uppercase hover:text-secondary-fixed transition-colors" href="#">Hours</a>
+<a class="text-on-primary-container font-label-mono text-label-small uppercase hover:text-secondary-fixed transition-colors" href="#">Location</a>
+<a class="text-on-primary-container font-label-mono text-label-small uppercase hover:text-secondary-fixed transition-colors" href="#">Community</a>
+<a class="text-on-primary-container font-label-mono text-label-small uppercase hover:text-secondary-fixed transition-colors" href="#">Privacy</a>
+<a class="text-on-primary-container font-label-mono text-label-small uppercase hover:text-secondary-fixed transition-colors" href="#">Terms</a>
+</div>
+</div>
+<div class="flex flex-col justify-end items-start md:items-end">
+<p class="font-label-mono text-label-small text-on-primary-container uppercase text-right leading-relaxed">
+                © 2024 THE SHOP BARBERSHOP.<br/>HAND-TOOLED EXCELLENCE.
+            </p>
+</div>
+</footer>
+<!-- Micro-interaction script -->
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Placeholder for selection logic
+            const services = document.querySelectorAll('#step-01 > div > div');
+            services.forEach(service => {
+                service.addEventListener('click', () => {
+                    services.forEach(s => {
+                        const icon = s.querySelector('.w-6.h-6 div');
+                        if(icon) icon.classList.add('hidden');
+                    });
+                    const currentIcon = service.querySelector('.w-6.h-6 div');
+                    if(currentIcon) currentIcon.classList.remove('hidden');
+                });
+            });
+
+            const barbers = document.querySelectorAll('#step-02 > div > div');
+            barbers.forEach(barber => {
+                barber.addEventListener('click', () => {
+                    barbers.forEach(b => {
+                        b.classList.remove('bg-primary', 'text-on-primary', 'p-1', 'border-2', 'border-primary');
+                        const imgCont = b.querySelector('.relative');
+                        if(imgCont) imgCont.classList.add('border-2', 'border-primary');
+                        const innerImg = b.querySelector('.relative > div.border');
+                        if(innerImg) innerImg.remove();
+                    });
+                    barber.classList.add('bg-primary', 'text-on-primary', 'p-1', 'border-2', 'border-primary');
+                });
+            });
+        });
+    </script>
+</body></html>

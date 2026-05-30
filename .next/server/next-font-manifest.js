@@ -1,0 +1,1 @@
+self.__NEXT_FONT_MANIFEST='{"pages":{},"app":{"/home/munna/repos/barber-the_book/app/layout":["static/media/f04c3881ee3d9785-s.p.woff2","static/media/8bf7b2ceda89477b-s.p.woff2","static/media/806de4d605d3ad01-s.p.woff2","static/media/fc727f226c737876-s.p.woff2"]},"appUsingSizeAdjust":true,"pagesUsingSizeAdjust":false}';
