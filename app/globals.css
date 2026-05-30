@@ -27,17 +27,34 @@ body {
 }
 
 body::before {
-  content: '';
+  content: "";
   position: fixed;
   inset: 0;
   pointer-events: none;
   opacity: 0.04;
   background-image:
     radial-gradient(circle at 20% 20%, rgb(0 0 0 / 0.2) 0 1px, transparent 1px),
-    radial-gradient(circle at 80% 30%, rgb(0 0 0 / 0.16) 0 1px, transparent 1px),
-    radial-gradient(circle at 35% 75%, rgb(0 0 0 / 0.12) 0 1px, transparent 1px),
-    linear-gradient(90deg, transparent 0, transparent 96%, rgb(0 0 0 / 0.16) 100%);
-  background-size: 180px 180px, 220px 220px, 260px 260px, 100% 100%;
+    radial-gradient(
+      circle at 80% 30%,
+      rgb(0 0 0 / 0.16) 0 1px,
+      transparent 1px
+    ),
+    radial-gradient(
+      circle at 35% 75%,
+      rgb(0 0 0 / 0.12) 0 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      transparent 0,
+      transparent 96%,
+      rgb(0 0 0 / 0.16) 100%
+    );
+  background-size:
+    180px 180px,
+    220px 220px,
+    260px 260px,
+    100% 100%;
   mix-blend-mode: multiply;
   z-index: 50;
 }

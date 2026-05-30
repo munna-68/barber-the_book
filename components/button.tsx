@@ -1,6 +1,6 @@
-import Link from 'next/link';
+import Link from "next/link";
 
-type ButtonVariant = 'primary' | 'secondary' | 'light';
+type ButtonVariant = "primary" | "secondary" | "light";
 
 type ButtonProps = {
   href: string;
@@ -10,12 +10,18 @@ type ButtonProps = {
 };
 
 const variantClasses: Record<ButtonVariant, string> = {
-  primary: 'bg-primary text-on-primary hover:bg-secondary',
-  secondary: 'bg-transparent text-on-surface hover:bg-on-surface hover:text-background',
-  light: 'bg-background text-on-surface hover:bg-surface-container-highest',
+  primary: "bg-primary text-on-primary hover:bg-secondary",
+  secondary:
+    "bg-transparent text-on-surface hover:bg-on-surface hover:text-background",
+  light: "bg-background text-on-surface hover:bg-surface-container-highest",
 };
 
-export function Button({ href, children, variant = 'primary', className = '' }: ButtonProps) {
+export function Button({
+  href,
+  children,
+  variant = "primary",
+  className = "",
+}: ButtonProps) {
   return (
     <Link
       href={href}

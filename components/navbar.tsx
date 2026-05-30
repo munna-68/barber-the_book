@@ -1,11 +1,11 @@
-import Link from 'next/link';
-import { Button } from './button';
+import Link from "next/link";
+import { Button } from "./button";
 
 const links = [
-  { label: 'Home', href: '#home', active: true },
-  { label: 'Services', href: '#services' },
-  { label: 'The Crew', href: '#crew' },
-  { label: 'Booking', href: '#booking' },
+  { label: "Home", href: "#home", active: true },
+  { label: "Services", href: "#services" },
+  { label: "The Crew", href: "#crew" },
+  { label: "Booking", href: "#booking" },
 ];
 
 function BrandMark() {
@@ -35,7 +35,9 @@ export function Navbar() {
               key={link.label}
               href={link.href}
               className={`font-mono text-[12px] uppercase tracking-[0.18em] ${
-                link.active ? 'border-b-2 border-on-surface pb-1 text-on-surface' : 'text-on-surface-variant'
+                link.active
+                  ? "border-b-2 border-on-surface pb-1 text-on-surface"
+                  : "text-on-surface-variant"
               }`}
             >
               {link.label}
