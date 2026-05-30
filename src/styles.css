@@ -1,0 +1,61 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-background: 249 247 242;
+  --color-surface: 255 255 255;
+  --color-surface-container: 240 238 233;
+  --color-surface-container-low: 245 243 238;
+  --color-surface-container-highest: 228 226 221;
+  --color-on-surface: 27 28 25;
+  --color-on-surface-variant: 68 71 72;
+  --color-outline: 116 120 120;
+  --color-primary: 0 0 0;
+  --color-on-primary: 255 255 255;
+  --color-secondary: 61 43 31;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: rgb(var(--color-background));
+  color: rgb(var(--color-on-surface));
+  font-family: var(--font-public-sans), sans-serif;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.04;
+  background-image:
+    radial-gradient(circle at 20% 20%, rgb(0 0 0 / 0.2) 0 1px, transparent 1px),
+    radial-gradient(circle at 80% 30%, rgb(0 0 0 / 0.16) 0 1px, transparent 1px),
+    radial-gradient(circle at 35% 75%, rgb(0 0 0 / 0.12) 0 1px, transparent 1px),
+    linear-gradient(90deg, transparent 0, transparent 96%, rgb(0 0 0 / 0.16) 100%);
+  background-size: 180px 180px, 220px 220px, 260px 260px, 100% 100%;
+  mix-blend-mode: multiply;
+  z-index: 50;
+}
+
+::selection {
+  background: rgb(var(--color-primary));
+  color: rgb(var(--color-background));
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-chivo), sans-serif;
+}

@@ -31,6 +31,24 @@
       "regex": "^/_not\\-found(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/_not\\-found(?:/)?$"
+    },
+    {
+      "page": "/book-a-cut",
+      "regex": "^/book\\-a\\-cut(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/book\\-a\\-cut(?:/)?$"
+    },
+    {
+      "page": "/services",
+      "regex": "^/services(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/services(?:/)?$"
+    },
+    {
+      "page": "/the-crew",
+      "regex": "^/the\\-crew(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/the\\-crew(?:/)?$"
     }
   ],
   "dataRoutes": [],
