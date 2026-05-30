@@ -1,6 +1,8 @@
+import { useRef } from "react";
 import Button from "../components/Button";
 import Footer from "../components/Footer";
 import Navbar from "../components/Navbar";
+import { useRevealAnimations } from "../hooks/useRevealAnimations";
 
 const crew = [
   {
@@ -31,30 +33,51 @@ const crew = [
 ];
 
 export default function CrewPage() {
+  const pageRef = useRef(null);
+  useRevealAnimations(pageRef);
+
   return (
-    <main className="overflow-hidden">
+    <main ref={pageRef} className="overflow-hidden">
       <Navbar />
 
       <section className="mx-auto max-w-[1400px] px-4 py-12 md:px-16 md:py-16">
         <header className="max-w-4xl space-y-4">
-          <span className="block font-mono text-[12px] uppercase tracking-[0.2em] text-secondary">
-            Hand-Tooled Excellence
-          </span>
-          <h1 className="text-[clamp(3rem,8vw,5.5rem)] font-extrabold uppercase leading-[0.92] tracking-[-0.05em]">
-            The Crew
-          </h1>
-          <p className="max-w-2xl text-[18px] leading-[1.65] text-on-surface-variant md:text-[16px]">
-            We aren't just barbers. We are neighborhood craftsmen dedicated to
-            the grit and heritage of the trade. Every cut is a dialogue between
-            the tool and the grain.
-          </p>
+          <div className="text-reveal-wrap">
+            <span
+              className="block font-mono text-[12px] uppercase tracking-[0.2em] text-secondary"
+              data-reveal-text
+            >
+              Hand-Tooled Excellence
+            </span>
+          </div>
+          <div className="text-reveal-wrap">
+            <h1
+              className="text-[clamp(3rem,8vw,5.5rem)] font-extrabold uppercase leading-[0.92] tracking-[-0.05em]"
+              data-reveal-text
+            >
+              The Crew
+            </h1>
+          </div>
+          <div className="text-reveal-wrap">
+            <p
+              className="max-w-2xl text-[18px] leading-[1.65] text-on-surface-variant md:text-[16px]"
+              data-reveal-text
+            >
+              We aren't just barbers. We are neighborhood craftsmen dedicated to
+              the grit and heritage of the trade. Every cut is a dialogue
+              between the tool and the grain.
+            </p>
+          </div>
         </header>
 
         <div className="mt-10 h-0.5 w-full bg-on-surface" />
 
-        <section className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+        <section
+          className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3"
+          data-reveal-stagger
+        >
           {crew.map((member) => (
-            <article key={member.name} className="flex flex-col">
+            <article key={member.name} className="flex flex-col" data-reveal-item>
               <div className="relative mb-4 aspect-[3/4] overflow-hidden border-2 border-on-surface">
                 <img
                   src={member.src}
@@ -85,17 +108,28 @@ export default function CrewPage() {
 
         <section className="mt-16 grid grid-cols-1 gap-6 lg:grid-cols-12">
           <div className="lg:col-span-4 lg:border-r-2 lg:border-on-surface lg:pr-6">
-            <h2 className="text-[clamp(2rem,4vw,2.75rem)] font-bold uppercase tracking-[-0.03em]">
-              More than a haircut.
-            </h2>
+            <div className="text-reveal-wrap">
+              <h2
+                className="text-[clamp(2rem,4vw,2.75rem)] font-bold uppercase tracking-[-0.03em]"
+                data-reveal-text
+              >
+                More than a haircut.
+              </h2>
+            </div>
             <p className="mt-4 max-w-md text-[16px] leading-[1.65] text-on-surface-variant">
               We believe in the shop as a third place. A spot for conversation,
               a cold beer, and a sense of belonging.
             </p>
           </div>
 
-          <div className="lg:col-span-8 grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6">
-            <div className="border-2 border-on-surface bg-surface p-6">
+          <div
+            className="lg:col-span-8 grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6"
+            data-reveal-stagger
+          >
+            <div
+              className="border-2 border-on-surface bg-surface p-6"
+              data-reveal-item
+            >
               <div className="mb-3 font-mono text-[12px] uppercase tracking-[0.18em] text-on-surface-variant">
                 Tuesday Nights
               </div>
@@ -108,7 +142,10 @@ export default function CrewPage() {
               </p>
             </div>
 
-            <div className="border-2 border-on-surface bg-surface p-6">
+            <div
+              className="border-2 border-on-surface bg-surface p-6"
+              data-reveal-item
+            >
               <div className="mb-3 font-mono text-[12px] uppercase tracking-[0.18em] text-on-surface-variant">
                 Every Thursday
               </div>

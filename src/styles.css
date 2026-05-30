@@ -60,6 +60,28 @@ body::before {
   z-index: 50;
 }
 
+/* ===== REVEAL ANIMATIONS ===== */
+
+.text-reveal-wrap {
+  overflow: hidden;
+}
+
+.image-reveal-mask {
+  clip-path: inset(100% 0% 0% 0%);
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .image-reveal-mask {
+    clip-path: inset(0% 0% 0% 0%) !important;
+  }
+  [data-reveal-text],
+  [data-reveal-image],
+  [data-reveal-item] {
+    transform: none !important;
+  }
+}
+
 ::selection {
   background: rgb(var(--color-primary));
   color: rgb(var(--color-background));

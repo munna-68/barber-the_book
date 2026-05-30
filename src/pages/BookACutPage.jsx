@@ -1,7 +1,8 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Button from "../components/Button";
 import Footer from "../components/Footer";
 import Navbar from "../components/Navbar";
+import { useRevealAnimations } from "../hooks/useRevealAnimations";
 
 const currency = new Intl.NumberFormat("en-US", {
   style: "currency",
@@ -153,6 +154,9 @@ function makeBookingCode() {
 }
 
 export default function BookACutPage() {
+  const pageRef = useRef(null);
+  useRevealAnimations(pageRef);
+
   const bookingDays = useMemo(() => buildBookingDays(), []);
   const [selectedServiceId, setSelectedServiceId] = useState(
     serviceCatalog[0].id,
@@ -320,7 +324,7 @@ export default function BookACutPage() {
   ];
 
   return (
-    <main className="relative overflow-hidden">
+    <main ref={pageRef} className="relative overflow-hidden">
       <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
         <div className="absolute left-[-8%] top-[-10%] h-72 w-72 rounded-full bg-secondary/10 blur-3xl" />
         <div className="absolute right-[-5%] top-[12%] h-80 w-80 rounded-full bg-primary/8 blur-3xl" />
@@ -332,18 +336,33 @@ export default function BookACutPage() {
       <section className="mx-auto max-w-[1400px] px-4 py-12 md:px-16 md:py-16">
         <header className="grid gap-8 border-b-2 border-on-surface pb-8 lg:grid-cols-12 lg:items-end">
           <div className="space-y-4 lg:col-span-7">
-            <span className="inline-flex border border-on-surface bg-primary px-3 py-1 font-mono text-[12px] uppercase tracking-[0.2em] text-on-primary">
-              Appointment Booking
-            </span>
+            <div className="text-reveal-wrap">
+              <span
+                className="inline-flex border border-on-surface bg-primary px-3 py-1 font-mono text-[12px] uppercase tracking-[0.2em] text-on-primary"
+                data-reveal-text
+              >
+                Appointment Booking
+              </span>
+            </div>
             <div className="space-y-3">
-              <h1 className="max-w-3xl text-[clamp(3rem,8vw,6rem)] font-extrabold uppercase leading-[0.9] tracking-[-0.06em]">
-                Secure Your Chair
-              </h1>
-              <p className="max-w-2xl text-[17px] leading-[1.7] text-on-surface-variant md:text-[16px]">
-                Choose the service, pick the barber, lock the slot, and add any
-                finishing touches. The summary updates live, so you always know
-                exactly what is being reserved.
-              </p>
+              <div className="text-reveal-wrap">
+                <h1
+                  className="max-w-3xl text-[clamp(3rem,8vw,6rem)] font-extrabold uppercase leading-[0.9] tracking-[-0.06em]"
+                  data-reveal-text
+                >
+                  Secure Your Chair
+                </h1>
+              </div>
+              <div className="text-reveal-wrap">
+                <p
+                  className="max-w-2xl text-[17px] leading-[1.7] text-on-surface-variant md:text-[16px]"
+                  data-reveal-text
+                >
+                  Choose the service, pick the barber, lock the slot, and add
+                  any finishing touches. The summary updates live, so you always
+                  know exactly what is being reserved.
+                </p>
+              </div>
             </div>
           </div>
 
@@ -384,9 +403,14 @@ export default function BookACutPage() {
             <section className="border-2 border-on-surface bg-surface p-6 md:p-8">
               <div className="mb-6 flex items-end justify-between gap-4">
                 <div>
-                  <h2 className="text-2xl font-bold uppercase tracking-[-0.03em] md:text-[2rem]">
-                    01. Select Service
-                  </h2>
+                  <div className="text-reveal-wrap">
+                    <h2
+                      className="text-2xl font-bold uppercase tracking-[-0.03em] md:text-[2rem]"
+                      data-reveal-text
+                    >
+                      01. Select Service
+                    </h2>
+                  </div>
                   <p className="mt-1 max-w-2xl text-[15px] leading-[1.6] text-on-surface-variant">
                     Pick the cut or trim that sets the tone for the appointment.
                   </p>
@@ -452,9 +476,14 @@ export default function BookACutPage() {
             <section className="border-2 border-on-surface bg-surface p-6 md:p-8">
               <div className="mb-6 flex items-end justify-between gap-4">
                 <div>
-                  <h2 className="text-2xl font-bold uppercase tracking-[-0.03em] md:text-[2rem]">
-                    02. Select Barber
-                  </h2>
+                  <div className="text-reveal-wrap">
+                    <h2
+                      className="text-2xl font-bold uppercase tracking-[-0.03em] md:text-[2rem]"
+                      data-reveal-text
+                    >
+                      02. Select Barber
+                    </h2>
+                  </div>
                   <p className="mt-1 max-w-2xl text-[15px] leading-[1.6] text-on-surface-variant">
                     Every chair has a voice. Choose the person whose style fits
                     the result you want.
@@ -515,9 +544,14 @@ export default function BookACutPage() {
             <section className="border-2 border-on-surface bg-surface p-6 md:p-8">
               <div className="mb-6 flex items-end justify-between gap-4">
                 <div>
-                  <h2 className="text-2xl font-bold uppercase tracking-[-0.03em] md:text-[2rem]">
-                    03. Pick Date &amp; Time
-                  </h2>
+                  <div className="text-reveal-wrap">
+                    <h2
+                      className="text-2xl font-bold uppercase tracking-[-0.03em] md:text-[2rem]"
+                      data-reveal-text
+                    >
+                      03. Pick Date &amp; Time
+                    </h2>
+                  </div>
                   <p className="mt-1 max-w-2xl text-[15px] leading-[1.6] text-on-surface-variant">
                     Select an open day and a slot that works with the barber's
                     schedule and your chosen service duration.
@@ -608,9 +642,14 @@ export default function BookACutPage() {
             <section className="border-2 border-on-surface bg-surface p-6 md:p-8">
               <div className="mb-6 flex items-end justify-between gap-4">
                 <div>
-                  <h2 className="text-2xl font-bold uppercase tracking-[-0.03em] md:text-[2rem]">
-                    04. Add Finishing Touches
-                  </h2>
+                  <div className="text-reveal-wrap">
+                    <h2
+                      className="text-2xl font-bold uppercase tracking-[-0.03em] md:text-[2rem]"
+                      data-reveal-text
+                    >
+                      04. Add Finishing Touches
+                    </h2>
+                  </div>
                   <p className="mt-1 max-w-2xl text-[15px] leading-[1.6] text-on-surface-variant">
                     Optional extras that make the session feel complete.
                   </p>
@@ -664,9 +703,14 @@ export default function BookACutPage() {
             <section className="border-2 border-on-surface bg-surface p-6 md:p-8">
               <div className="mb-6 flex items-end justify-between gap-4">
                 <div>
-                  <h2 className="text-2xl font-bold uppercase tracking-[-0.03em] md:text-[2rem]">
-                    05. Your Details
-                  </h2>
+                  <div className="text-reveal-wrap">
+                    <h2
+                      className="text-2xl font-bold uppercase tracking-[-0.03em] md:text-[2rem]"
+                      data-reveal-text
+                    >
+                      05. Your Details
+                    </h2>
+                  </div>
                   <p className="mt-1 max-w-2xl text-[15px] leading-[1.6] text-on-surface-variant">
                     Add the contact info we need to send the reservation and any
                     notes for the barber.
